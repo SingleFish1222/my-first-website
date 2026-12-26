@@ -1,35 +1,34 @@
+const PRICE = 350;
 
-var PRICE = 350;
+const form = document.querySelector("#signup-form");
+const peopleSelect = document.querySelector("#people");
+const totalPrice = document.querySelector("#total-price");
+const dateInput = document.querySelector("#date");
 
-var form = document.getElementById("signup-form");
-var peopleSelect = document.getElementById("people");
-var totalPrice = document.getElementById("total-price");
-
-var dateInput = document.getElementById("date");
-var today = new Date();
-var month = String(today.getMonth() + 1).padStart(2, "0");
-var day = String(today.getDate()).padStart(2, "0");
+const today = new Date();
+const month = String(today.getMonth() + 1).padStart(2, "0");
+const day = String(today.getDate()).padStart(2, "0");
 dateInput.min = today.getFullYear() + "-" + month + "-" + day;
 
 peopleSelect.addEventListener("change", function () {
-  var people = Number(peopleSelect.value);
+  const people = Number(peopleSelect.value);
   totalPrice.textContent = people * PRICE;
 });
 
 function showError(id, message) {
-  document.getElementById(id).textContent = message;
+  document.querySelector("#" + id).textContent = message;
 }
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  var name = document.getElementById("name").value.trim();
-  var email = document.getElementById("email").value.trim();
-  var phone = document.getElementById("phone").value.trim();
-  var people = peopleSelect.value;
-  var date = document.getElementById("date").value;
+  const name = document.querySelector("#name").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const phone = document.querySelector("#phone").value.trim();
+  const people = peopleSelect.value;
+  const date = dateInput.value;
 
-  var ok = true;
+  let ok = true;
 
   if (name === "") {
     showError("name-error", "請輸入姓名");
@@ -45,7 +44,7 @@ form.addEventListener("submit", function (event) {
     showError("email-error", "");
   }
 
-  var phoneDigits = phone.replace(/-/g, "");
+  const phoneDigits = phone.replace(/-/g, "");
   if (phone !== "" && phoneDigits.length !== 10) {
     showError("phone-error", "手機號碼格式不正確");
     ok = false;
@@ -71,18 +70,18 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  var total = Number(people) * PRICE;
-  document.getElementById("success-text").textContent =
+  const total = Number(people) * PRICE;
+  document.querySelector("#success-text").textContent =
     name + "，你已報名 " + date + " 的大稻埕午後散步，共 " +
     people + " 人，費用 " + total + " 元。確認信會寄到 " + email + "。";
 
   form.hidden = true;
-  document.getElementById("success").hidden = false;
+  document.querySelector("#success").hidden = false;
 });
 
-document.getElementById("again-btn").addEventListener("click", function () {
+document.querySelector("#again-btn").addEventListener("click", function () {
   form.reset();
   totalPrice.textContent = "0";
   form.hidden = false;
-  document.getElementById("success").hidden = true;
+  document.querySelector("#success").hidden = true;
 });

@@ -34,7 +34,7 @@ body {
 
 .hero h2 {
   margin: 10px 0 16px;
-  font-size: 46px;
+  font-size: clamp(32px, 6vw, 46px);
 }
 
 .hero p {
@@ -169,7 +169,6 @@ input, select {
 
 @media (max-width: 600px) {
   .hero { padding: 40px 6%; }
-  .hero h2 { font-size: 32px; }
   .section { padding: 32px 6%; }
   .info-item { width: 100%; }
   .site-header a { margin: 0 6px; }
