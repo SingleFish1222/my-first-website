@@ -44,8 +44,8 @@ form.addEventListener("submit", function (event) {
     showError("email-error", "");
   }
 
-  const phoneDigits = phone.replace(/-/g, "");
-  if (phone !== "" && phoneDigits.length !== 10) {
+  const phoneNumber = phone.replace(/-/g, "");
+  if (phone !== "" && phoneNumber.length !== 10) {
     showError("phone-error", "手機號碼格式不正確");
     ok = false;
   } else {
