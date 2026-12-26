@@ -11,9 +11,11 @@
     <h1>城市散步</h1>
     <nav>
       <a href="#event">活動資訊</a>
+      <a href="#route">散步路線</a>
       <a href="#signup">立即報名</a>
     </nav>
   </header>
+
   <section class="hero">
     <p>TAIPEI WALKING TOUR</p>
     <h2>大稻埕午後散步</h2>
@@ -21,6 +23,113 @@
       穿過老街與河岸，在三小時內
       認識城市故事與生活風景。
     </p>
+    <a class="hero-btn" href="#signup">我要報名</a>
   </section>
+
+  <section id="event" class="section">
+    <h2>活動資訊</h2>
+    <div class="info-list">
+      <div class="info-item">
+        <h3>活動時間</h3>
+        <p>每週六下午 2:00 - 5:00</p>
+      </div>
+      <div class="info-item">
+        <h3>集合地點</h3>
+        <p>捷運大橋頭站 1 號出口</p>
+      </div>
+      <div class="info-item">
+        <h3>參加費用</h3>
+        <p>每人 350 元，含導覽與保險</p>
+      </div>
+      <div class="info-item">
+        <h3>參加人數</h3>
+        <p>每場最多 15 人，額滿為止</p>
+      </div>
+    </div>
+    <p class="note">提醒：請穿好走的鞋子，自備飲用水。如下雨會在前一天用 Email 通知是否延期。</p>
+  </section>
+
+  <section id="route" class="section route">
+    <h2>散步路線</h2>
+    <ol class="route-list">
+      <li>
+        <strong>大橋頭站集合</strong>
+        <span>介紹大稻埕的歷史，發放導覽手冊</span>
+      </li>
+      <li>
+        <strong>迪化街</strong>
+        <span>看老建築和南北貨店家，聊茶葉貿易的故事</span>
+      </li>
+      <li>
+        <strong>霞海城隍廟</strong>
+        <span>認識在地信仰，自由參拜休息</span>
+      </li>
+      <li>
+        <strong>大稻埕碼頭</strong>
+        <span>沿著河岸散步，看夕陽，活動結束</span>
+      </li>
+    </ol>
+  </section>
+
+  <section id="signup" class="section">
+    <h2>立即報名</h2>
+    <p>填好下面的資料送出，我們會寄確認信到你的 Email。</p>
+
+    <form id="signup-form" novalidate>
+      <div class="form-row">
+        <label for="name">姓名 <span class="required">*</span></label>
+        <input type="text" id="name" name="name" placeholder="請輸入姓名">
+        <p class="error" id="name-error"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com">
+        <p class="error" id="email-error"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="phone">手機</label>
+        <input type="tel" id="phone" name="phone" placeholder="09xx-xxx-xxx">
+        <p class="error" id="phone-error"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="people">參加人數 <span class="required">*</span></label>
+        <select id="people" name="people">
+          <option value="">請選擇</option>
+          <option value="1">1 人</option>
+          <option value="2">2 人</option>
+          <option value="3">3 人</option>
+          <option value="4">4 人</option>
+          <option value="5">5 人</option>
+        </select>
+        <p class="error" id="people-error"></p>
+      </div>
+
+      <div class="form-row">
+        <label for="date">想參加的日期 <span class="required">*</span></label>
+        <input type="date" id="date" name="date">
+        <p class="error" id="date-error"></p>
+      </div>
+
+      <p class="total">費用總計：<span id="total-price">0</span> 元</p>
+
+      <button type="submit" class="submit-btn">送出報名</button>
+    </form>
+
+    <div id="success" class="success" hidden>
+      <h3>報名成功！</h3>
+      <p id="success-text"></p>
+      <button type="button" id="again-btn">再報名一位</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>城市散步 City Walk © 2026</p>
+    <p>聯絡我們：citywalk@example.com</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
