@@ -7,7 +7,6 @@ body {
   line-height: 1.6;
 }
 
-/* 上面的標題列，捲動時會黏在最上面 */
 .site-header {
   position: sticky;
   top: 0;
@@ -54,7 +53,6 @@ body {
   font-weight: bold;
 }
 
-/* 每個區塊共用的間距 */
 .section {
   padding: 48px 8%;
 }
@@ -65,7 +63,6 @@ body {
   padding-bottom: 8px;
 }
 
-/* 活動資訊用 flex 排成兩欄 */
 .info-list {
   display: flex;
   flex-wrap: wrap;
@@ -102,7 +99,6 @@ body {
   color: #555;
 }
 
-/* 表單 */
 form {
   max-width: 520px;
 }
@@ -171,7 +167,6 @@ input, select {
   padding: 24px 8%;
 }
 
-/* 手機版：螢幕寬度小於 600px 時套用 */
 @media (max-width: 600px) {
   .hero { padding: 40px 6%; }
   .hero h2 { font-size: 32px; }
