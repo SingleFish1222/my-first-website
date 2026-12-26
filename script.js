@@ -6,6 +6,13 @@ var form = document.getElementById("signup-form");
 var peopleSelect = document.getElementById("people");
 var totalPrice = document.getElementById("total-price");
 
+// 日期欄位最早只能選今天，過去的日期直接不能選
+var dateInput = document.getElementById("date");
+var today = new Date();
+var month = String(today.getMonth() + 1).padStart(2, "0");
+var day = String(today.getDate()).padStart(2, "0");
+dateInput.min = today.getFullYear() + "-" + month + "-" + day;
+
 // 人數改變的時候，重新計算總費用
 peopleSelect.addEventListener("change", function () {
   var people = Number(peopleSelect.value);
@@ -38,11 +45,8 @@ form.addEventListener("submit", function (event) {
   }
 
   // Email 要有 @ 和 .
-  if (email === "") {
-    showError("email-error", "請輸入 Email");
-    ok = false;
-  } else if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
-    showError("email-error", "Email 格式好像不正確");
+  if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+    showError("email-error", "Email 格式不正確");
     ok = false;
   } else {
     showError("email-error", "");
@@ -51,7 +55,7 @@ form.addEventListener("submit", function (event) {
   // 手機可以不填，但有填就要是 10 碼數字
   var phoneDigits = phone.replace(/-/g, "");
   if (phone !== "" && phoneDigits.length !== 10) {
-    showError("phone-error", "手機號碼應該是 10 碼");
+    showError("phone-error", "手機號碼格式不正確");
     ok = false;
   } else {
     showError("phone-error", "");
@@ -64,14 +68,9 @@ form.addEventListener("submit", function (event) {
     showError("people-error", "");
   }
 
-  // 日期不能選過去的日子
-  var today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // 日期欄位已經限制不能選過去的，這裡只要檢查有沒有選
   if (date === "") {
     showError("date-error", "請選擇日期");
-    ok = false;
-  } else if (new Date(date) < today) {
-    showError("date-error", "日期不能選過去的喔");
     ok = false;
   } else {
     showError("date-error", "");
